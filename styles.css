@@ -1,0 +1,347 @@
+/*
+ * Clarify Dashboard Stylesheet (styles.css)
+ * Based on a dark, high-contrast, professional theme.
+ */
+
+:root {
+    /* Color Palette */
+    --color-bg-main: #0d1117; /* Dark GitHub/VSCode style background */
+    --color-bg-card: #161b22; /* Slightly lighter background for cards */
+    --color-text-main: #c9d1d9; /* Light gray text */
+    --color-text-meta: #8b949e; /* Faded gray for meta info */
+    --color-border: #30363d; /* Dark border lines */
+    
+    /* Accents */
+    --accent-primary: #58a6ff; /* Blue accent */
+    --accent-danger: #f85149; /* Red accent for urgency/focus */
+    --accent-success: #3fb950; /* Green accent for connections */
+    --accent-warning: #d29922; /* Yellow accent for 'Why' */
+
+    /* Typography */
+    --font-family-main: 'Inter', sans-serif;
+}
+
+/* Base Styles */
+body {
+    font-family: var(--font-family-main);
+    background-color: var(--color-bg-main);
+    color: var(--color-text-main);
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.p-6 { padding: 1.5rem; }
+
+/* --- Layout --- */
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg-main);
+}
+
+.header-user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.875rem; /* sm */
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Default single column for mobile */
+    gap: 1.5rem;
+    height: calc(100vh - 100px); /* Adjust height for scrolling */
+}
+
+@media (min-width: 1024px) { /* lg */
+    .main-grid {
+        grid-template-columns: repeat(12, 1fr);
+    }
+    .goal-map-column { grid-column: span 4 / span 4; }
+    .task-pipeline-column { grid-column: span 5 / span 5; }
+    .integration-hub-column { grid-column: span 3 / span 3; }
+}
+
+/* --- Utility Components --- */
+.section-card {
+    background-color: var(--color-bg-card);
+    border-radius: 0.75rem; /* xl */
+    padding: 1.25rem; /* p-5 */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* shadow-2xl */
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header-title {
+    font-size: 1.5rem; /* 2xl */
+    font-weight: 700; /* bold */
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.75rem; /* pb-3 */
+    margin-bottom: 1rem; /* mb-4 */
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.section-description {
+    font-size: 0.875rem;
+    color: var(--color-text-meta);
+    margin-bottom: 1rem;
+}
+
+.primary-accent-btn {
+    color: var(--accent-primary);
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+.primary-accent-btn:hover { color: white; }
+
+.primary-accent-link {
+    color: var(--accent-primary);
+    font-size: 0.875rem;
+    transition: color 0.2s;
+}
+.primary-accent-link:hover { text-decoration: underline; }
+
+.icon-primary { width: 1.5rem; height: 1.5rem; margin-right: 0.5rem; color: var(--accent-primary); }
+.icon-danger { width: 1.5rem; height: 1.5rem; margin-right: 0.5rem; color: var(--accent-danger); }
+.icon-success { width: 1.5rem; height: 1.5rem; margin-right: 0.5rem; color: var(--accent-success); }
+.icon-meta { width: 1rem; height: 1rem; display: inline; margin-right: 0.25rem; }
+
+/* --- Goal Mapping Specific Styles --- */
+.danger-accent { color: var(--accent-danger); }
+
+.goal-why-card {
+    border: 1px solid rgba(248, 81, 73, 0.5); /* danger-accent/50 */
+    border-radius: 0.5rem; /* lg */
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.goal-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+
+.goal-description {
+    font-size: 0.875rem;
+    color: #999;
+    margin-bottom: 0.75rem;
+}
+
+.goal-meta-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #6a737d; /* A darker gray for meta */
+}
+
+.goal-tree-structure { margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+
+.goal-tree-item {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background-color: rgba(107, 114, 128, 0.3); /* gray-700/30 */
+    border: 1px solid #4b5563; /* gray-600 */
+}
+
+.goal-tree-children {
+    margin-left: 1rem;
+    margin-top: 0.5rem;
+    border-left: 1px solid #4b5563;
+    padding-left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.goal-tree-objective {
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: rgba(107, 114, 128, 0.5); /* gray-700/50 */
+}
+
+.goal-tree-priority {
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: rgba(88, 166, 255, 0.2); /* primary-accent/20 */
+    border: 1px solid var(--accent-primary);
+}
+
+.goal-tree-item-inactive {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background-color: rgba(107, 114, 128, 0.1); /* gray-700/10 */
+    border: 1px solid #1f2328; /* gray-800 */
+}
+
+/* --- Task Pipeline Specific Styles (Drag and Drop) --- */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 100px;
+}
+
+.task-item {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease-in-out;
+    cursor: grab;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Backlog tasks */
+.backlog-task {
+    background-color: rgba(107, 114, 128, 0.3);
+    border: 1px solid #4b5563;
+}
+
+.task-meta-backlog {
+    font-size: 0.875rem;
+    color: var(--color-text-meta);
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Today's Focus tasks (high priority) */
+.today-focus-task {
+    background-color: rgba(185, 28, 28, 0.2); /* red-800/20 */
+    border: 1px solid rgba(185, 28, 28, 0.5); /* red-700/50 */
+}
+
+.task-meta-today {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    color: var(--color-text-meta);
+    margin-top: 0.25rem;
+}
+
+.task-calendar-btn {
+    color: #48bb78; /* green-400 */
+    transition: color 0.2s;
+}
+.task-calendar-btn:hover { color: #68d391; /* green-300 */ }
+
+
+/* Drag and Drop States */
+.dragging {
+    opacity: 0.5;
+    border: 2px dashed var(--accent-primary) !important;
+}
+
+.drop-target {
+    border: 2px solid var(--accent-primary);
+}
+
+/* --- Integration Hub Styles --- */
+.integration-widgets-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.calendar-status-widget {
+    border: 1px solid rgba(64, 182, 80, 0.5); /* green-400/50 */
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+.widget-title-success {
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--accent-success);
+    margin-bottom: 0.5rem;
+}
+
+.widget-description {
+    font-size: 0.875rem;
+    color: var(--color-text-meta);
+    margin-bottom: 0.75rem;
+}
+
+.schedule-list {
+    font-size: 0.875rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.config-btn {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    border-radius: 0.375rem;
+    background: transparent;
+    transition: background-color 0.2s, color 0.2s;
+}
+.config-btn:hover {
+    background-color: var(--accent-primary);
+    color: white;
+}
+
+/* Why Tab Widget */
+.why-tab-widget {
+    border: 1px solid rgba(250, 204, 21, 0.5); /* yellow-400/50 */
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background-color: rgba(146, 64, 14, 0.1); /* yellow-900/10 */
+}
+
+.widget-title-warning {
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--accent-warning);
+    margin-bottom: 0.5rem;
+}
+
+.why-media-img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.375rem;
+    object-fit: cover;
+    margin-bottom: 0.5rem;
+}
+
+.img-caption {
+    font-size: 0.75rem;
+    text-align: center;
+    color: #6a737d;
+}
+
+/* Future Feature Widget */
+.future-feature-widget {
+    border: 1px solid rgba(75, 85, 99, 0.5); /* gray-600/50 */
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+.widget-title-meta {
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: #999;
+    margin-bottom: 0.5rem;
+}
+
+.widget-description-meta {
+    font-size: 0.875rem;
+    color: #6a737d;
+}

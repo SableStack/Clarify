@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarify Dashboard | Planning Station</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script> 
+</head>
+<body class="antialiased">
+
+    <div class="p-6">
+        <header class="header-main sticky top-0 z-10">
+            <h1 class="text-3xl font-extrabold text-white">Clarify Dashboard</h1>
+            <div class="header-user-info">
+                <span class="text-gray-400">Welcome, Williams!</span>
+                <button class="primary-accent-btn">
+                    <i data-lucide="bell" class="w-5 h-5 mr-1"></i> Notifications
+                </button>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            
+            <section id="goal-mapping" class="section-card overflow-y-auto goal-map-column">
+                <h2 class="section-header-title">
+                    <i data-lucide="map" class="icon-primary"></i> The "Why" Builder & Goal Map
+                </h2>
+                
+                <div class="goal-why-card">
+                    <h3 class="goal-title danger-accent">5-Year Goal: Launch 3 successful mobile apps</h3>
+                    <p class="goal-description">
+                        **Why Prompt:** "Achieving financial independence and creative freedom to pursue 2D animation and travel. I need to build a stable income foundation first."
+                    </p>
+                    <div class="goal-meta-info">
+                        <span><i data-lucide="calendar" class="icon-meta"></i> Deadline: 2030-10-09</span>
+                        <a href="#" class="primary-accent-link">View "Why Media"</a>
+                    </div>
+                </div>
+
+                <div id="goal-tree" class="goal-tree-structure">
+                    <div class="goal-tree-item">
+                        <h4 class="font-semibold text-lg">Year 1 Milestone: Flutter MVP Launch (80% Complete)</h4>
+                        <div class="goal-tree-children">
+                            <div class="goal-tree-objective">
+                                **Q4 Objective:** Finalize app design and push to stores.
+                            </div>
+                            <div class="goal-tree-priority">
+                                **Current Priority:** Implement state management for user profile (This links to task pipeline)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="goal-tree-item-inactive">
+                        <h4 class="font-semibold text-gray-500">Year 2 Milestone: Scale & Animate</h4>
+                        <p class="text-sm text-gray-600 mt-1">Breakdown into objectives...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="task-pipeline" class="task-pipeline-column">
+                
+                <div id="today-focus" class="section-card flex-grow drop-zone">
+                    <h2 class="section-header-title">
+                        <i data-lucide="target" class="icon-danger"></i> Today's Focus
+                    </h2>
+                    <p class="section-description">Drag high-priority tasks here. Estimated time blocks will be automatically scheduled to your calendar.</p>
+                    
+                    <div id="today-tasks-list" class="task-list">
+                        <div id="task-1" class="task-item today-focus-task" draggable="true" data-duration="90">
+                            <h4 class="font-semibold">Implement Profile State Management (Flutter)</h4>
+                            <div class="task-meta-today">
+                                <span><i data-lucide="clock" class="icon-meta"></i> Deep Work: 90 mins</span>
+                                <button class="task-calendar-btn" onclick="pushToCalendar('task-1')">
+                                    <i data-lucide="calendar-check" class="w-5 h-5"></i> Push Time
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="milestone-backlog" class="section-card drop-zone">
+                    <h2 class="section-header-title">
+                        <i data-lucide="layers" class="icon-primary"></i> Milestone Backlog (Pulling from Goal Map)
+                    </h2>
+                    <p class="section-description">Tasks linked to your active milestones.</p>
+
+                    <div id="backlog-tasks-list" class="task-list">
+                        <div id="task-2" class="task-item backlog-task" draggable="true" data-duration="60">
+                            <h4 class="font-semibold">Write unit tests for authentication logic</h4>
+                            <span class="task-meta-backlog"><i data-lucide="clock" class="icon-meta"></i> Deep Work: 60 mins</span>
+                        </div>
+                        <div id="task-3" class="task-item backlog-task" draggable="true" data-duration="30">
+                            <h4 class="font-semibold">Email UNN course coordinator about project</h4>
+                            <span class="task-meta-backlog"><i data-lucide="clock" class="icon-meta"></i> Admin: 30 mins</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="integration-hub" class="section-card overflow-y-auto integration-hub-column">
+                <h2 class="section-header-title">
+                    <i data-lucide="calendar-plus" class="icon-success"></i> Calendar & Why Tab
+                </h2>
+                
+                <div class="integration-widgets-container">
+                    <div class="calendar-status-widget">
+                        <h3 class="widget-title-success">Calendar Integration Status</h3>
+                        <p class="widget-description">
+                            Google Calendar API: <span class="text-green-400 font-bold">Connected</span>
+                        </p>
+                        <ul id="schedule-summary" class="schedule-list">
+                            <li>- 90 mins scheduled today.</li>
+                        </ul>
+                        <button class="config-btn">
+                            <i data-lucide="settings" class="w-4 h-4 inline mr-1"></i> Configure APIs
+                        </button>
+                    </div>
+
+                    <div class="why-tab-widget">
+                        <h3 class="widget-title-warning">Your Top Why (Stay Focused)</h3>
+                        <p class="widget-description italic">
+                            "Achieving financial independence and creative freedom..."
+                        </p>
+                        <img src="img/why-media-placeholder.jpg" alt="Emotional Why Reminder" class="why-media-img">
+                        <p class="img-caption">Image reminder from your 5-Year goal.</p>
+                    </div>
+
+                    <div class="future-feature-widget">
+                        <h3 class="widget-title-meta">Future: Anti-Distraction Extension</h3>
+                        <p class="widget-description-meta">
+                            Integrate a browser extension to show your "Why Media" when distraction sites are visited.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons library
+        lucide.createIcons();
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // ====================== DRAG AND DROP LOGIC ======================
+            const todayTasksList = document.getElementById('today-tasks-list');
+            const backlogTasksList = document.getElementById('backlog-tasks-list');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            let draggedItem = null;
+
+            // Make all existing and future tasks draggable
+            document.querySelectorAll('.task-item').forEach(task => {
+                task.addEventListener('dragstart', handleDragStart);
+                task.addEventListener('dragend', handleDragEnd);
+            });
+
+            function handleDragStart(e) {
+                draggedItem = e.target;
+                e.target.classList.add('dragging');
+            }
+
+            function handleDragEnd(e) {
+                e.target.classList.remove('dragging');
+                draggedItem = null;
+            }
+
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', handleDragOver);
+                zone.addEventListener('dragleave', handleDragLeave);
+                zone.addEventListener('drop', handleDrop);
+            });
+
+            function handleDragOver(e) {
+                // e.preventDefault() is essential here!
+                e.preventDefault(); 
+                if (e.currentTarget.classList.contains('drop-zone')) {
+                    e.currentTarget.classList.add('drop-target');
+                }
+            }
+
+            function handleDragLeave(e) {
+                e.currentTarget.classList.remove('drop-target');
+            }
+
+            function handleDrop(e) {
+                e.preventDefault();
+                e.currentTarget.classList.remove('drop-target');
+
+                if (draggedItem) {
+                    const targetList = e.currentTarget.querySelector('.task-list');
+
+                    if (targetList) {
+                        targetList.appendChild(draggedItem);
+                        updateTaskStyles(draggedItem, e.currentTarget.id === 'today-focus');
+                        updateScheduleSummary();
+                    }
+                }
+            }
+            
+            // Function to update task visual style based on its location
+            function updateTaskStyles(task, isTodayFocus) {
+                const duration = task.getAttribute('data-duration');
+                const titleElement = task.querySelector('h4');
+                let detailsDiv = task.querySelector('.task-meta-today');
+                let timeSpan = task.querySelector('.task-meta-backlog');
+
+                if (isTodayFocus) {
+                    // Update classes for 'today-focus' styling
+                    task.classList.remove('backlog-task');
+                    task.classList.add('today-focus-task');
+                    
+                    if (timeSpan) timeSpan.remove(); // Remove backlog span
+                    
+                    // Create/Ensure the details div for 'Today's Focus'
+                    if (!detailsDiv) {
+                        detailsDiv = document.createElement('div');
+                        detailsDiv.className = 'task-meta-today';
+                        
+                        // Time span
+                        const newSpan = document.createElement('span');
+                        newSpan.innerHTML = `<i data-lucide="clock" class="icon-meta"></i> Deep Work: ${duration} mins`;
+                        detailsDiv.appendChild(newSpan);
+
+                        // Push Time button
+                        const button = document.createElement('button');
+                        button.className = 'task-calendar-btn';
+                        button.setAttribute('onclick', `pushToCalendar('${task.id}')`);
+                        button.innerHTML = '<i data-lucide="calendar-check" class="w-5 h-5"></i> Push Time';
+                        detailsDiv.appendChild(button);
+
+                        task.appendChild(detailsDiv);
+                        lucide.createIcons();
+                    }
+                } else {
+                    // Update classes for 'backlog' styling
+                    task.classList.remove('today-focus-task');
+                    task.classList.add('backlog-task');
+
+                    if (detailsDiv) detailsDiv.remove(); // Remove today's details
+
+                    // Create/Ensure the simple time span for backlog
+                    if (!timeSpan) {
+                         const newSpan = document.createElement('span');
+                        newSpan.className = 'task-meta-backlog';
+                        newSpan.innerHTML = `<i data-lucide="clock" class="icon-meta"></i> ${duration > 30 ? 'Deep Work' : 'Admin'}: ${duration} mins`;
+                        task.appendChild(newSpan);
+                        lucide.createIcons();
+                    }
+                }
+            }
+
+            // ====================== CALENDAR INTEGRATION STUBS ======================
+            
+            function updateScheduleSummary() {
+                let totalTime = 0;
+                document.querySelectorAll('#today-tasks-list .task-item').forEach(task => {
+                    totalTime += parseInt(task.getAttribute('data-duration') || 0);
+                });
+
+                const summaryList = document.getElementById('schedule-summary');
+                summaryList.innerHTML = `
+                    <li>- ${totalTime} total minutes focused.</li>
+                    <li>- ${Math.floor(totalTime / 60)}h ${totalTime % 60}m scheduled.</li>
+                `;
+            }
+
+            window.pushToCalendar = function(taskId) {
+                const task = document.getElementById(taskId);
+                const taskTitle = task.querySelector('h4').textContent;
+                const duration = task.getAttribute('data-duration');
+
+                alert(`✅ Successfully pushed "${taskTitle}" for ${duration} minutes to Google Calendar! (API simulation)`);
+            };
+
+            // Initial summary calculation
+            updateScheduleSummary();
+        });
+    </script>
+</body>
+</html>
